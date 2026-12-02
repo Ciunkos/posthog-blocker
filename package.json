@@ -18,6 +18,6 @@
   },
   "devDependencies": {
     "playwright": "^1.65.1",
-    "posthog-js": "^1.454.7"
+    "posthog-js": "^1.454.8"
   }
 }
