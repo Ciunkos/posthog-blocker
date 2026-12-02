@@ -1,5 +1,47 @@
 {
  "npm": {
+  "1.456.7": {
+   "published": "2026-12-02",
+   "files": {
+    "array.full.es5.js": {
+     "sha256": "eNmCOVtBtlndge2M01Ydlvyc7g8BGmPSF7uNEUhBPZA="
+    },
+    "array.full.js": {
+     "sha256": "+tVA+vGQF9pVfCx08GRHcjz1iQJR3BVUzyVbegxRl5s=",
+     "sha384": "LMTwzk0WzYbToUE7lXKcCTLZ4jtzgSjka+sIZ6QT34aMaUzlV0mFup1sBnrrgAdR",
+     "sha512": "kbI/xSWxdrk1YnkxUEYM51v8KAo/nAu+JxSqg5OhS8aTFJhygFhQDemrxdS+v/2lJVx56d3TsEA5DapjfxgcwA=="
+    },
+    "array.full.no-external.js": {
+     "sha256": "i9G8Qu97sM0++8gBK/VMUPUMo7nHP3KdC+EoQUpNZiQ=",
+     "sha384": "j3Q/MScxPU7a7iQvK2iQqffi/+pE10QtV9m3Z61M04en3WhgPCjI7Wu3kTVV5Pkr",
+     "sha512": "KdzYIcCm8fClmIMSv9szCjTdWsCl5/oudb2Yu15pFXLe9cDYEFTDwLZCWREos5xKvN38VxFvKZ8HqjkSqTKvQA=="
+    },
+    "array.js": {
+     "sha256": "ylM8hjkPMabziaX5tem8N4Fr+J5xxG2UW1yWVO4sHIg=",
+     "sha384": "d8Lh2yK1HJvPqA60XNOunU3ncB+GwLsy76kOFb5FPRbAxeIOjvEAcGJb4WuJLgv7",
+     "sha512": "or4VhiR/k5dNP8PGxRwJxPGhva1YMS3sWBZLFKrR3g8enQKpjKa/EpuHv80mn3NcwBnLEOz6WFhDvTXpMWO67g=="
+    },
+    "array.no-external.js": {
+     "sha256": "74tz9eQZg5knPoV6Jw+HBG/UO8KMyfzFpLqN6JMaLmk=",
+     "sha384": "M0iwKWNSff7a5leL8zaxFNqiiqUeSuWFpdlCN29zG7KQxqj4zLKu+t8thkbOLSWi",
+     "sha512": "iFmiWgAaHkDlAY8O5wGZX7S9NF13y6dXzesOOEzpz2iWdsgo7q+1iknwTGkawZs4rkdPmMZgW3YT8jN55UGGgA=="
+    },
+    "lazy-recorder.js": {
+     "sha256": "yHyDihX/+anH0d8TnYG6WTDnjC3FlLzZ6g+zY8eEkhE=",
+     "sha384": "AbkN8q1zR64gIkCt52NTReYpSjasw2+8Zplg+9buj0lY4chWeET4qVuXC6yNgkYP",
+     "sha512": "+7uw3XTo9COo6LGl0YR+f6gzYdJAJ8kUZiIj8uvOP89Hu6Co3k6ANzKMOTgQPfC61xM5GkzTp/gF84OSXA5zrQ=="
+    },
+    "posthog-recorder.js": {
+     "sha256": "1mmQue7rFCdLFXV90Q6P0SR3QsG14qBdoWEjAgL2jJ0="
+    },
+    "recorder.js": {
+     "sha256": "5DgzcmJDgD6OWPayPBLTR38xzFBYuuWDOfkxpWS8ufw="
+    },
+    "recorder-v2.js": {
+     "sha256": "FBwdZAY0mpGS0xW0TN9VAhWoxGgY6K4Y2ffbYW13oyw="
+    }
+   }
+  },
   "1.456.6": {
    "published": "2026-12-02",
    "files": {
@@ -21232,6 +21274,7 @@
   "ciunkos.com 1.450.1-9196e51e": "sha384-ONiomoF/qZxHolDrzwwQcOoHF43rVR/WWyMGT0gjyFuedmt8/aTjd2QdWdM+7BLY",
   "ciunkos.com 1.454.2-85c89be2": "sha384-dB396Xrxt+Es3EuRFmpqDEoq0jmSGSuydlxQ4NUCox7sNM6+r0Q90SDaxvZIkh+c",
   "ciunkos.com 1.454.5-626f831f": "sha384-1d40Q4osD6iSjqM0GnVKtQ0KZkIKuu3RuNG6upfn+NU7bdiyQbmTgbXhXEd5cl9y",
-  "ciunkos.com 1.454.7-e72f08da": "sha384-yspNBbX7JlObcTU81qtPElGom3LIdsvXyMS852wUseAwNCz8cfFdIsWbh3RwAaeb"
+  "ciunkos.com 1.454.7-e72f08da": "sha384-yspNBbX7JlObcTU81qtPElGom3LIdsvXyMS852wUseAwNCz8cfFdIsWbh3RwAaeb",
+  "ciunkos.com 1.454.8-417db3d9": "sha384-460DO4gj9Cd/GqPxR8xlsRUI1oogF1DzLdIxFHsJQx4o2nPWrzCPEcwh8bD3qcIp"
  }
 }
