@@ -1,9 +1,12 @@
 /* End to end: Playwright's Chromium with the unpacked extension. Every hostname resolves to one local server
    (--host-resolver-rules), including eu.i.posthog.com and ciunkos.com, so anything that slips through shows up
-   in the server's log. */
+   in the server's log. ciunkos.com is on Chromium's HSTS preload list, so the browser only ever opens it over HTTPS:
+   the same server also answers there, with a certificate made for the run. */
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
+import { createServer as createSecureServer } from 'node:https'
+import { execFileSync } from 'node:child_process'
 import { readFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,6 +22,8 @@ const fixtures = join(root, 'test', 'fixtures')
 
 let server
 let port
+let secureServer
+let securePort
 let context
 let worker
 let profile
@@ -28,8 +33,20 @@ const posthogLike = hit =>
   /posthog/i.test(hit.host) ||
   /\/(?:zz9|vendor\/posthog|hire\/ph|x7k2|a\/b\/flags|custom\/collect|relay|t\/track)/.test(hit.path)
 
+// A throwaway key pair, so that none is kept in the repository.
+const certificate = async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'phb-cert-'))
+  const [key, cert] = [join(dir, 'key.pem'), join(dir, 'cert.pem')]
+  try {
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=ciunkos.com', '-keyout', key, '-out', cert], { stdio: 'pipe' })
+    return { key: await readFile(key), cert: await readFile(cert) }
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+}
+
 before(async () => {
-  server = createServer(async (req, res) => {
+  const handler = async (req, res) => {
     let body = ''
     for await (const chunk of req) body += chunk
     hits.push({ host: req.headers.host.split(':')[0], path: req.url, method: req.method, body })
@@ -67,14 +84,18 @@ before(async () => {
     }
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' })
     res.end('"server"')
-  })
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
-  port = server.address().port
-
+  }
   profile = await mkdtemp(join(tmpdir(), 'phb-'))
+  server = createServer(handler)
+  secureServer = createSecureServer(await certificate(), handler)
+  for (const s of [server, secureServer]) await new Promise(resolve => s.listen(0, '127.0.0.1', resolve))
+  port = server.address().port
+  securePort = secureServer.address().port
+
   context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium',
     headless: true,
+    ignoreHTTPSErrors: true,
     args: [
       `--disable-extensions-except=${root}`,
       `--load-extension=${root}`,
@@ -93,6 +114,7 @@ before(async () => {
 after(async () => {
   await context?.close()
   server?.close()
+  secureServer?.close()
   if (profile) await rm(profile, { recursive: true, force: true })
 })
 
@@ -100,7 +122,7 @@ const open = async (host, name) => {
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto(`http://${host}:${port}/${name}`)
+  await page.goto(host === 'ciunkos.com' ? `https://${host}:${securePort}/${name}` : `http://${host}:${port}/${name}`)
   await page.waitForTimeout(400)
   return { page, errors }
 }
